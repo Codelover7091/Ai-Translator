@@ -19,5 +19,6 @@ A modern, responsive web-based language translator built with **Flask** and **de
 1. **Clone the repository**
 
 ```sh
-git clone https://github.com/your-username/your-repo-name
-cd your-repo-name
+git clone https://github.com/Codelover7091/Ai-Translator.git
+cd your-repo-Ai Translator
+
