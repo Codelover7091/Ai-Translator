@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Language Translator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4e54c8;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #4e54c8;
+            box-shadow: 0 0 8px rgba(78, 84, 200, 0.4);
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        select {
+            width: 48%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            border-color: #4e54c8;
+            box-shadow: 0 0 8px rgba(78, 84, 200, 0.4);
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            background: #4e54c8;
+            color: white;
+            font-size: 17px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #3b40a5;
+            box-shadow: 0 6px 15px rgba(78, 84, 200, 0.4);
+        }
+
+        #translated {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f7ff;
+            border-left: 5px solid #4e54c8;
+            border-radius: 8px;
+            min-height: 80px;
+            font-size: 16px;
+            font-weight: 500;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌍 AI Language Translator</h2>
+
+    <textarea id="inputText" placeholder="Type your text here..."></textarea>
+
+    <div class="row">
+        <select id="sourceLang">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="hi">Hindi</option>
+        </select>
+
+        <select id="targetLang">
+            <option value="es">Spanish</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="hi">Hindi</option>
+        </select>
+    </div>
+
+    <button class="btn" onclick="translateText()">Translate</button>
+
+    <div id="translated"></div>
+</div>
+
+<script>
+async function translateText() {
+    let text = document.getElementById("inputText").value;
+    let source = document.getElementById("sourceLang").value;
+    let target = document.getElementById("targetLang").value;
+
+    if (!text) {
+        alert("Please enter text to translate.");
+        return;
+    }
+
+ const response = await fetch("/translate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, source, target })
+});
+    const data = await response.json();
+
+    if (data.translated_text) {
+        document.getElementById("translated").innerText = data.translated_text;
+    } else {
+        alert(data.error);
+    }
+}
+</script>
+
+</body>
+</html>
